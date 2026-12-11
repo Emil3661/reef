@@ -3,7 +3,7 @@
 name: reef
 on:
   schedule:
-    - cron: "7,37 * * * *"   # Minute 7 und 37, weil GitHub Läufe zur vollen Stunde oft verzögert
+    - cron: "12,42 * * * *"  # Minute 12 und 42, weil GitHub Läufe zur vollen Stunde oft verzögert
   workflow_dispatch:
 permissions:
   contents: write   # Stand zurückschreiben
