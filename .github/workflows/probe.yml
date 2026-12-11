@@ -5,7 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -s -m 30 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -H "Accept: application/json" "https://www.easyjet.com/api/routepricing/v3/searchfares/GetLowestDailyFares?departureAirport=BER&arrivalAirport=SSH&currency=EUR" -o ej.json -w "easyjet %{http_code} %{size_download}\n"
-          head -c 300 ej.json; echo
-          curl -sL -m 30 -A "Mozilla/5.0" "https://travel-dealz.de/feed" -o td.xml -w "travel-dealz %{http_code} %{size_download}\n"
-          curl -sL -m 30 -A "Mozilla/5.0" "https://www.mydealz.de/rss/gruppe/fluege" -o md.xml -w "mydealz %{http_code} %{size_download}\n"
+          for i in 1 2; do curl -sL -m 30 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" "https://www.mydealz.de/rss/gruppe/fluege" -o md.xml -w "mydealz %{http_code} %{size_download} %{content_type}\n"; grep -c "<item" md.xml; head -c 400 md.xml; echo; sleep 3; done
