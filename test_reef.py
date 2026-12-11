@@ -114,7 +114,7 @@ def test_nachricht_ferien_und_links():
     t = {"ziel": "SSH", "hin": "2027-02-03", "rueck": "2027-02-10", "preis": 89.0, "vorher": None}
     n = reef.nachricht_flug([t, {**t, "hin": "2027-03-01", "preis": 95.5}])
     assert n["title"] == "Sharm 89 € · Mi 03.02.–Mi 10.02."
-    assert n["message"].startswith("easyJet direkt · nur Handgepäck · Ferien LSA")
+    assert n["message"].startswith("easyJet direkt · nur kleines Handgepäck · Ferien LSA")
     assert "Auch: Mo 01.03. 95,50 €" in n["message"] and "Mo 01.03. 95,50 € Ferien" not in n["message"]
     assert "dd=2027-02-03&rd=2027-02-10" in n["click"]
     assert "2027-02-03%20through%202027-02-10" in n["actions"][1]["url"]

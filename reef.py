@@ -249,7 +249,7 @@ def google_link(t: dict) -> str:
 def nachricht_flug(neue: list[dict]) -> dict:
     t = neue[0]
     titel = f"{ZIELE[t['ziel']]} {euro(t['preis'])} · {kurz(t['hin'])}–{kurz(t['rueck'])}"
-    zeile = "easyJet direkt · nur Handgepäck"
+    zeile = "easyJet direkt · nur kleines Handgepäck"
     if t["vorher"]:
         zeile += f" · vorher {euro(t['vorher'])}"
     if in_ferien(t["hin"]):
