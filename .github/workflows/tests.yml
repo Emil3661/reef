@@ -1,0 +1,15 @@
+# Tests bei jeder Änderung am Code
+name: tests
+on:
+  push:
+    paths: ["reef.py", "test_reef.py"]
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pytest && python -m pytest -q

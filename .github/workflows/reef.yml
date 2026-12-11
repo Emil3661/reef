@@ -1,0 +1,53 @@
+# Alle 30 Minuten Preise prüfen, Treffer per ntfy melden, deals.md und state.json zurückschreiben.
+# Nach REEF_ENDE schaltet sich der Workflow selbst ab
+name: reef
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # Minute 7 und 37, weil GitHub Läufe zur vollen Stunde oft verzögert
+  workflow_dispatch:
+permissions:
+  contents: write   # Stand zurückschreiben
+  actions: write    # Workflow nach Laufzeitende abschalten
+concurrency:
+  group: reef
+  cancel-in-progress: false
+env:
+  REEF_ENDE: "2027-06-11"
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Laufzeit prüfen
+        id: ende
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(TZ=Europe/Berlin date +%F)" > "$REEF_ENDE" ]]; then
+            gh workflow disable reef.yml -R "$GITHUB_REPOSITORY"
+            echo "vorbei=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ende.outputs.vorbei != '1'
+      - name: Preise prüfen
+        if: steps.ende.outputs.vorbei != '1'
+        env:
+          NTFY_KANAL: ${{ secrets.NTFY_KANAL }}
+          NTFY_FEHLER: ${{ secrets.NTFY_FEHLER }}
+        run: python3 reef.py
+      # Nur geänderte Dateien committen; die Kalenderwoche in state.json sorgt für mindestens einen
+      # Commit pro Woche, sonst schaltet GitHub geplante Läufe nach 60 Tagen ohne Aktivität ab
+      - name: Stand sichern
+        if: steps.ende.outputs.vorbei != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json deals.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "Stand"
+          # Bis zu drei Versuche, falls gleichzeitig ein Commit hinzukam oder GitHub kurz hakt
+          for versuch in 1 2 3; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep 10
+          done
+          exit 1
