@@ -1,9 +1,8 @@
-# Alle 30 Minuten Preise prüfen, Treffer per ntfy melden, deals.md und state.json zurückschreiben.
+# Preise prüfen, Treffer per ntfy melden, deals.md und state.json zurückschreiben.
+# Gestartet von außen über workflow_dispatch alle 30 Minuten (Apps Script „Reef Wecker“), weil GitHubs Zeitplan unzuverlässig startet.
 # Nach REEF_ENDE schaltet sich der Workflow selbst ab
 name: reef
 on:
-  schedule:
-    - cron: "12,42 * * * *"  # Minute 12 und 42, weil GitHub Läufe zur vollen Stunde oft verzögert
   workflow_dispatch:
 permissions:
   contents: write   # Stand zurückschreiben
