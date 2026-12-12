@@ -1,4 +1,4 @@
-Direktflüge ab BER, hin und zurück, 7–21 Tage, Abflug bis 12.06.2027. Treffer: unter 100 € pro Person.
+Direktflüge ab BER, hin und zurück, 7–21 Tage, Abflug bis 13.06.2027. Treffer: unter 100 € pro Person.
 
 ## Treffer
 
@@ -10,4 +10,4 @@ Derzeit keine.
 |---|---|---|--:|
 | Sharm | Di 02.03.27 | Di 09.03.27 | 111,54 € |
 | Hurghada | Mi 03.03.27 | Mi 17.03.27 | 137,04 € |
-| Marsa Alam | Di 15.12.26 | Mi 23.12.26 | 150,54 € |
+| Marsa Alam | Di 15.12.26 | Do 24.12.26 | 147,79 € |
