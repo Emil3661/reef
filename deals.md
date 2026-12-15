@@ -1,4 +1,4 @@
-Direktflüge ab BER, hin und zurück, 7–21 Tage, Abflug bis 16.06.2027. Treffer: unter 100 € pro Person.
+Direktflüge ab BER, hin und zurück, 7–21 Tage, Abflug bis 17.06.2027. Treffer: unter 100 € pro Person.
 
 ## Treffer
 
