@@ -9,5 +9,5 @@ Derzeit keine.
 | Ziel | Hin | Zurück | Preis |
 |---|---|---|--:|
 | Sharm | Do 04.03.27 | Di 16.03.27 | 111,54 € |
-| Hurghada | Mi 10.03.27 | Mi 17.03.27 | 144,29 € |
+| Hurghada | Mi 10.03.27 | Mi 17.03.27 | 143,29 € |
 | Marsa Alam | Do 31.12.26 | Do 21.01.27 | 152,54 € |
